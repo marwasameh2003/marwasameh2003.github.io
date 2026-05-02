@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marwa Mostafa — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #0d0d0d; --paper: #f5f2ec; --cream: #ede9e1;
+      --gold: #b8975a; --gold-light: #d4b47a; --muted: #7a7468;
+      --border: rgba(13,13,13,0.12);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-mono: 'DM Mono', monospace;
+      --font-body: 'DM Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper); color: var(--ink);
+      font-family: var(--font-body); font-size: 16px;
+      line-height: 1.7; cursor: none; overflow-x: hidden;
+    }
+    .cursor {
+      position: fixed; width: 10px; height: 10px; background: var(--gold);
+      border-radius: 50%; pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%); transition: transform 0.1s;
+    }
+    .cursor-ring {
+      position: fixed; width: 36px; height: 36px;
+      border: 1.5px solid var(--gold); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: width 0.3s, height 0.3s, opacity 0.3s; opacity: 0.5;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 3rem;
+      background: rgba(245,242,236,0.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a { font-size: 0.76rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ink); position: relative; transition: color 0.3s; }
+    .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -3px; width: 0; height: 1px; background: var(--gold); transition: width 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; padding: 0 3rem; position: relative; overflow: hidden;
+    }
+    .hero-bg-lines {
+      position: absolute; top: 0; right: 0; width: 50%; height: 100%; opacity: 0.055;
+      background: repeating-linear-gradient(90deg,var(--ink) 0,var(--ink) 1px,transparent 1px,transparent 60px);
+      pointer-events: none;
+    }
+    .hero-ornament {
+      position: absolute; top: 50%; right: 7%; transform: translateY(-50%);
+      width: 340px; height: 340px; border-radius: 50%;
+      border: 1px solid rgba(184,151,90,0.22); pointer-events: none;
+    }
+    .hero-ornament::before { content: ''; position: absolute; top: 18px; left: 18px; right: 18px; bottom: 18px; border-radius: 50%; border: 1px solid rgba(184,151,90,0.14); }
+    .hero-ornament::after { content: ''; position: absolute; top: 44px; left: 44px; right: 44px; bottom: 44px; border-radius: 50%; border: 1px dashed rgba(184,151,90,0.09); }
+
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.6rem; opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards; }
+    .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+    .hero-name { font-family: var(--font-display); font-size: clamp(3.2rem,7vw,6rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 0.3rem; opacity: 0; animation: fadeUp 0.8s ease 0.35s forwards; }
+    .hero-name span { color: var(--gold); font-style: italic; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(1.2rem,2.4vw,1.9rem); font-weight: 400; color: var(--muted); font-style: italic; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.8s ease 0.5s forwards; }
+    .hero-desc { max-width: 460px; font-size: 0.93rem; color: var(--muted); line-height: 1.9; margin-bottom: 2.2rem; opacity: 0; animation: fadeUp 0.8s ease 0.65s forwards; }
+    .hero-desc strong { color: var(--ink); font-weight: 500; }
+    .hero-meta { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s ease 0.75s forwards; }
+    .hero-meta-item { display: flex; align-items: center; gap: 0.45rem; font-family: var(--font-mono); font-size: 0.67rem; color: var(--muted); letter-spacing: 0.07em; }
+    .hero-meta-item svg { color: var(--gold); flex-shrink: 0; }
+    .hero-cta { display: flex; gap: 1.2rem; align-items: center; opacity: 0; animation: fadeUp 0.8s ease 0.9s forwards; }
+    .btn-primary { display: inline-block; padding: 0.9rem 2.2rem; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; transition: background 0.3s; }
+    .btn-primary:hover { background: var(--gold); }
+    .btn-ghost { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s; }
+    .btn-ghost:hover { color: var(--gold); }
+    .btn-ghost .arrow { transition: transform 0.3s; }
+    .btn-ghost:hover .arrow { transform: translateX(4px); }
+
+    section { padding: 7rem 3rem; }
+    .section-header { display: flex; align-items: center; gap: 1.4rem; margin-bottom: 4rem; }
+    .section-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--gold); letter-spacing: 0.15em; }
+    .section-line { flex: 1; height: 1px; background: var(--border); max-width: 55px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(1.9rem,3.5vw,2.8rem); font-weight: 700; line-height: 1.1; }
+    .section-title em { color: var(--gold); font-style: italic; }
+
+    #about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 0.93rem; line-height: 1.9; }
+    .about-text p strong { color: var(--ink); font-weight: 500; }
+    .about-highlight { margin-top: 1.5rem; border-left: 3px solid var(--gold); padding: 0.8rem 1.2rem; background: rgba(184,151,90,0.07); font-family: var(--font-mono); font-size: 0.73rem; color: var(--muted); letter-spacing: 0.05em; line-height: 1.75; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+    .stat-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: var(--ink); line-height: 1; }
+    .stat-num span { color: var(--gold); }
+    .stat-label { font-family: var(--font-mono); font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+    .skills-category { margin-bottom: 1.8rem; }
+    .skills-cat-label { font-family: var(--font-mono); font-size: 0.63rem; letter-spacing: 0.17em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; }
+    .skills-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.67rem; padding: 0.28rem 0.75rem; border: 1px solid var(--border); color: var(--ink); letter-spacing: 0.04em; transition: border-color 0.3s, color 0.3s; }
+    .tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 2rem; }
+    .project-card { background: var(--cream); border: 1px solid var(--border); padding: 2.2rem; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; cursor: none; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--gold); transition: height 0.4s; }
+    .project-card:hover { border-color: rgba(184,151,90,0.4); transform: translateY(-4px); }
+    .project-card:hover::before { height: 100%; }
+    .project-num { font-family: var(--font-mono); font-size: 0.6rem; color: var(--gold); letter-spacing: 0.15em; margin-bottom: 0.8rem; }
+    .project-status { display: inline-block; font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.15rem 0.55rem; border: 1px solid var(--gold); color: var(--gold); margin-bottom: 0.8rem; }
+    .project-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.7rem; line-height: 1.25; }
+    .project-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.85; margin-bottom: 1.3rem; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.3rem; }
+    .project-stack .tag { font-size: 0.62rem; padding: 0.2rem 0.55rem; }
+    .project-links { display: flex; gap: 1rem; }
+    .project-link { font-family: var(--font-mono); font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ink); transition: color 0.3s; }
+    .project-link:hover { color: var(--gold); }
+    .project-card.upcoming { border-style: dashed; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 250px; }
+    .upcoming-badge { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; border: 1px solid var(--gold); padding: 0.25rem 0.65rem; margin-bottom: 0.8rem; }
+    .project-card.upcoming p { font-size: 0.82rem; color: var(--muted); }
+
+    #experience { background: var(--cream); }
+    .timeline { position: relative; padding-left: 1.8rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom,var(--gold),rgba(184,151,90,0.08)); }
+    .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 2rem; opacity: 0; transform: translateX(-18px); transition: opacity 0.6s, transform 0.6s; }
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+    .timeline-dot { position: absolute; left: -2.28rem; top: 0.45rem; width: 9px; height: 9px; background: var(--gold); border-radius: 50%; }
+    .timeline-date { font-family: var(--font-mono); font-size: 0.63rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 0.4rem; }
+    .timeline-role { font-family: var(--font-display); font-size: 1.18rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .timeline-company { font-size: 0.81rem; color: var(--muted); margin-bottom: 0.6rem; }
+    .timeline-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.85; max-width: 580px; }
+
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .edu-card { border: 1px solid var(--border); padding: 2rem; position: relative; transition: border-color 0.3s; }
+    .edu-card::before { content: ''; position: absolute; top: 0; left: 0; width: 0; height: 3px; background: var(--gold); transition: width 0.4s; }
+    .edu-card:hover { border-color: rgba(184,151,90,0.4); }
+    .edu-card:hover::before { width: 100%; }
+    .edu-date { font-family: var(--font-mono); font-size: 0.63rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 0.6rem; }
+    .edu-degree { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; line-height: 1.3; }
+    .edu-school { font-size: 0.81rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .edu-detail { font-family: var(--font-mono); font-size: 0.67rem; color: var(--ink); letter-spacing: 0.05em; line-height: 1.7; }
+    .edu-detail span { color: var(--gold); }
+
+    #contact { text-align: center; }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-inner .section-header { justify-content: center; }
+    .contact-tagline { font-family: var(--font-display); font-size: clamp(1.7rem,3.5vw,2.5rem); font-weight: 700; margin-bottom: 1.2rem; line-height: 1.2; }
+    .contact-tagline em { color: var(--gold); font-style: italic; }
+    .contact-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 3rem; line-height: 1.9; }
+    .contact-grid { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .contact-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-decoration: none; transition: transform 0.3s; }
+    .contact-item:hover { transform: translateY(-4px); }
+    .contact-icon { width: 50px; height: 50px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; transition: border-color 0.3s; }
+    .contact-item:hover .contact-icon { border-color: var(--gold); }
+    .contact-label { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .email-btn { display: inline-block; padding: 1rem 2.5rem; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: lowercase; text-decoration: none; transition: background 0.3s; }
+    .email-btn:hover { background: var(--gold); }
+
+    footer { border-top: 1px solid var(--border); padding: 1.8rem 3rem; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-family: var(--font-mono); font-size: 0.63rem; color: var(--muted); letter-spacing: 0.08em; }
+    .footer-made { font-family: var(--font-mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; }
+    .footer-made span { color: var(--gold); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s, transform 0.7s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media(max-width:768px){
+      nav{padding:1.2rem 1.4rem}
+      .nav-links{display:none}
+      section{padding:5rem 1.4rem}
+      #hero{padding:6rem 1.4rem 3rem}
+      .hero-ornament{display:none}
+      .about-grid,.edu-grid{grid-template-columns:1fr;gap:2.5rem}
+      footer{flex-direction:column;gap:0.8rem;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">&lt; Marwa.Mostafa /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-badge">Open to opportunities</div>
+  <h1 class="hero-name">Marwa<br><span>Mostafa</span></h1>
+  <p class="hero-title">Software Engineer &amp; Integration Specialist</p>
+  <p class="hero-desc">
+    Fresh graduate from Cairo University — <strong>ranked #7 in the CS department</strong> with a 3.85 GPA.
+    I build clean, scalable backend systems and enterprise integrations using .NET, Node.js, and IBM technologies.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Maadi, Cairo, Egypt
+    </div>
+    <div class="hero-meta-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.62A16 16 0 0 0 15.38 16l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +201112616118
+    </div>
+    <div class="hero-meta-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      marwamostafa322@gmail.com
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="#contact" class="btn-ghost">Get in touch <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <div class="section-line"></div>
+    <h2 class="section-title">About <em>Me</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>software engineer</strong> who graduated Excellent with Honor from Cairo University's Computer and AI department — ranking <strong>#7 out of the entire CS cohort</strong> with a 3.85 GPA.</p>
+      <p>My work spans <strong>backend API development</strong> with .NET and Node.js, <strong>enterprise integration</strong> using IBM technologies (App Connect, MQ, BPM), and full-stack web development. I care deeply about clean architecture, scalable systems, and code built to last.</p>
+      <p>Currently pursuing a <strong>Master's degree in Software Engineering</strong> at Cairo University while actively exploring new opportunities in software engineering and enterprise integration.</p>
+      <div class="about-highlight">
+        GPA: 3.85 &nbsp;·&nbsp; Ranked #7 in CS Department &nbsp;·&nbsp; Excellent with Honor<br>
+        MSc. Software Engineering — in progress (Sept 2025)
+      </div>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">3.85<span></span></div>
+          <div class="stat-label">GPA</div>
+        </div>
+        <div>
+          <div class="stat-num">#<span>7</span></div>
+          <div class="stat-label">CS Dept. Rank</div>
+        </div>
+        <div>
+          <div class="stat-num">5<span>+</span></div>
+          <div class="stat-label">Internships</div>
+        </div>
+        <div>
+          <div class="stat-num">420<span>h</span></div>
+          <div class="stat-label">IBM SOA Training</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skills-category">
+        <div class="skills-cat-label">Languages</div>
+        <div class="skills-tags">
+          <span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span>
+          <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C++</span><span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <div class="skills-cat-label">Frameworks</div>
+        <div class="skills-tags">
+          <span class="tag">ASP.NET Core</span><span class="tag">.NET MVC</span>
+          <span class="tag">Node.js</span><span class="tag">Vue.js</span>
+          <span class="tag">Django</span><span class="tag">Spring Boot</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <div class="skills-cat-label">IBM & Enterprise</div>
+        <div class="skills-tags">
+          <span class="tag">IBM App Connect</span><span class="tag">IBM MQ</span>
+          <span class="tag">IBM API Connect</span><span class="tag">IBM BPM/BAW</span>
+          <span class="tag">IBM FileNet</span><span class="tag">webMethods</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <div class="skills-cat-label">Databases & Tools</div>
+        <div class="skills-tags">
+          <span class="tag">MS SQL</span><span class="tag">MongoDB</span>
+          <span class="tag">Entity Framework</span><span class="tag">Git</span><span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <div class="skills-cat-label">Concepts</div>
+        <div class="skills-tags">
+          <span class="tag">Clean Architecture</span><span class="tag">CQRS</span>
+          <span class="tag">REST APIs</span><span class="tag">OOP</span>
+          <span class="tag">SOA</span><span class="tag">JWT Auth</span><span class="tag">UI/UX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <div class="section-line"></div>
+    <h2 class="section-title">Selected <em>Projects</em></h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT — 001</div>
+      <div class="project-status">In Progress</div>
+      <div class="project-name">TaskFlow API</div>
+      <p class="project-desc">A production-ready Task &amp; Project Management REST API built with Clean Architecture. Implements CQRS with MediatR, JWT authentication with BCrypt, role-based authorization, and a robust pagination &amp; filtering system via server-side LINQ.</p>
+      <div class="project-stack">
+        <span class="tag">C#</span><span class="tag">ASP.NET Core (.NET 8)</span>
+        <span class="tag">CQRS / MediatR</span><span class="tag">Entity Framework</span>
+        <span class="tag">FluentValidation</span><span class="tag">JWT</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/marwasameh2003/TaskFlow" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT — 002</div>
+      <div class="project-name">CodeAid</div>
+      <p class="project-desc">AI-powered VSCode extension (graduation project) leveraging a fine-tuned LLM to detect Java design smell violations — SOLID breaches and coupling issues — with one-click refactoring directly in the editor. Includes a fine-tuned model, VSCode extension, and a Node.js backend service for real-time analysis.</p>
+      <div class="project-stack">
+        <span class="tag">TypeScript</span><span class="tag">Node.js</span>
+        <span class="tag">VSCode API</span><span class="tag">Fine-tuned LLM</span><span class="tag">UML</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/TheCodeAid/CodeAID-LLModel" target="_blank" class="project-link">LLM Model →</a>
+        <a href="https://github.com/TheCodeAid/CodeAid-Extension" target="_blank" class="project-link">Extension →</a>
+        <a href="https://github.com/TheCodeAid/CodeAid-Backend" target="_blank" class="project-link">Backend →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT — 003</div>
+      <div class="project-name">HR Management Website</div>
+      <p class="project-desc">A human resources management website built with Django, covering core HR workflows. Developed as a collaborative project with a focus on clean backend architecture and practical web development with Python.</p>
+      <div class="project-stack">
+        <span class="tag">Python</span><span class="tag">Django</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Salmaameer/web-design-project-" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT — 004</div>
+      <div class="project-name">E-Commerce Platform</div>
+      <p class="project-desc">A full-featured e-commerce web application built during the Digital Egypt Pioneers Initiative internship. Covers product listings, cart management, and backend administration using .NET MVC and .NET API.</p>
+      <div class="project-stack">
+        <span class="tag">C#</span><span class="tag">.NET MVC</span><span class="tag">.NET API</span><span class="tag">MS SQL</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/marwasameh2003/E-Commerce---DEPI" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <div class="project-card upcoming reveal">
+      <div class="upcoming-badge">Coming Soon</div>
+      <div class="project-name" style="font-size:1rem;color:var(--muted)">TaskFlow — Frontend</div>
+      <p>The frontend for TaskFlow API is currently in development. Stay tuned.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <div class="section-line"></div>
+    <h2 class="section-title">Work <em>Experience</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jan 2026 – Feb 2026</div>
+      <div class="timeline-role">Integration Engineer Intern</div>
+      <div class="timeline-company">ValleySoft</div>
+      <div class="timeline-desc">Practical experience in enterprise integration through applied training and real-world scenarios using IBM App Connect Enterprise and Software AG webMethods, IBM MQ, and IBM API Connect.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Oct 2025 – Jan 2026</div>
+      <div class="timeline-role">SOA Trainee</div>
+      <div class="timeline-company">Service Oriented Architecture Program · 420 Hours</div>
+      <div class="timeline-desc">Intensive enterprise integration and automation training using IBM Cloud Pak for Integration. Hands-on API implementation, integration flow development, and delivered a cloud-based integration capstone emphasizing security and scalability.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">May 2024 – Oct 2024</div>
+      <div class="timeline-role">.NET Developer Intern</div>
+      <div class="timeline-company">Digital Egypt Pioneers Initiative (DEPI)</div>
+      <div class="timeline-desc">Developed complete websites using the .NET MVC framework. Designed and implemented backend systems with .NET API.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Oct 2023 – Jul 2024</div>
+      <div class="timeline-role">Backend Development Intern</div>
+      <div class="timeline-company">Google Developer Student Club</div>
+      <div class="timeline-desc">Designed and implemented backend systems, collaborating with a team on real-world software engineering challenges over 9 months.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jul 2023 – Aug 2023</div>
+      <div class="timeline-role">UI/UX Design Intern</div>
+      <div class="timeline-company">Information Technology Institute (ITI)</div>
+      <div class="timeline-desc">Designed user-friendly interfaces and layouts for websites. Acquired proficiency in Adobe Illustrator and other UI/UX tools. Applied HTML, CSS, and JavaScript in prototype implementation.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-date">Jul 2022 – Oct 2022</div>
+      <div class="timeline-role">Node.js &amp; Vue.js Developer Intern</div>
+      <div class="timeline-company">MADXA</div>
+      <div class="timeline-desc">Developed front-end interfaces with Vue.js and built backend solutions with Node.js. Delivered a complete medical services website project end-to-end.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <div class="section-line"></div>
+    <h2 class="section-title">Academic <em>Background</em></h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-date">Sept 2025 — Present</div>
+      <div class="edu-degree">Master of Science in Software Engineering</div>
+      <div class="edu-school">Cairo University</div>
+      <div class="edu-detail">Status: <span>In Progress</span></div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-date">Oct 2021 — Jul 2025</div>
+      <div class="edu-degree">B.Sc. Computer and Artificial Intelligence</div>
+      <div class="edu-school">Cairo University — Faculty of Computer Science</div>
+      <div class="edu-detail">
+        GPA: <span>3.85</span> &nbsp;·&nbsp; Grade: <span>Excellent with Honor</span><br>
+        Department Rank: <span>#7</span> — Top 10 in CS Department
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header reveal" style="justify-content:center">
+      <span class="section-num">05</span>
+      <div class="section-line"></div>
+      <h2 class="section-title">Get in <em>Touch</em></h2>
+    </div>
+    <p class="contact-tagline reveal">Open to opportunities.<br>Let's <em>build something great.</em></p>
+    <p class="contact-sub reveal">I'm looking for software engineering roles, backend development positions, and enterprise integration opportunities. Feel free to reach out — I respond promptly.</p>
+    <div class="contact-grid reveal">
+      <a href="https://github.com/marwasameh2003" target="_blank" class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </div>
+        <span class="contact-label">GitHub</span>
+      </a>
+      <a href="https://www.linkedin.com/in/marwamostafa322" target="_blank" class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <span class="contact-label">LinkedIn</span>
+      </a>
+      <a href="tel:+201112616118" class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.62A16 16 0 0 0 15.38 16l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <span class="contact-label">Phone</span>
+      </a>
+    </div>
+    <a href="mailto:marwamostafa322@gmail.com" class="email-btn reveal">marwamostafa322@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 Marwa Mostafa. All rights reserved.</div>
+  <div class="footer-made">Crafted with <span>♥</span> and clean code</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function loop(){
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.width='54px';ring.style.height='54px';ring.style.opacity='0.85';});
+    el.addEventListener('mouseleave',()=>{ring.style.width='36px';ring.style.height='36px';ring.style.opacity='0.5';});
+  });
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal,.timeline-item').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
