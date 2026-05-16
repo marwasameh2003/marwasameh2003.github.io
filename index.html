@@ -125,9 +125,9 @@
     .project-links { display: flex; gap: 1rem; }
     .project-link { font-family: var(--font-mono); font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ink); transition: color 0.3s; }
     .project-link:hover { color: var(--gold); }
-    .project-card.upcoming { border-style: dashed; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 250px; }
-    .upcoming-badge { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; border: 1px solid var(--gold); padding: 0.25rem 0.65rem; margin-bottom: 0.8rem; }
-    .project-card.upcoming p { font-size: 0.82rem; color: var(--muted); }
+    .project-bullets { margin: 0.8rem 0 1.2rem 0; padding-left: 1rem; }
+    .project-bullets li { font-size: 0.78rem; color: var(--muted); line-height: 1.8; margin-bottom: 0.3rem; list-style: none; position: relative; padding-left: 0.8rem; }
+    .project-bullets li::before { content: '—'; position: absolute; left: -0.2rem; color: var(--gold); font-size: 0.7rem; }
 
     #experience { background: var(--cream); }
     .timeline { position: relative; padding-left: 1.8rem; }
@@ -208,10 +208,10 @@
   <div class="hero-ornament"></div>
   <div class="hero-badge">Open to opportunities</div>
   <h1 class="hero-name">Marwa<br><span>Mostafa</span></h1>
-  <p class="hero-title">Software Engineer &amp; Integration Specialist</p>
+  <p class="hero-title">Full-Stack Software Engineer</p>
   <p class="hero-desc">
     Fresh graduate from Cairo University — <strong>ranked #7 in the CS department</strong> with a 3.85 GPA.
-    I build clean, scalable backend systems and enterprise integrations using .NET, Node.js, and IBM technologies.
+    I build clean, scalable full-stack systems using .NET, Vue.js, and enterprise integration technologies.
   </p>
   <div class="hero-meta">
     <div class="hero-meta-item">
@@ -242,9 +242,9 @@
   </div>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p>I'm a <strong>software engineer</strong> who graduated Excellent with Honor from Cairo University's Computer and AI department — ranking <strong>#7 out of the entire CS cohort</strong> with a 3.85 GPA.</p>
-      <p>My work spans <strong>backend API development</strong> with .NET and Node.js, <strong>enterprise integration</strong> using IBM technologies (App Connect, MQ, BPM), and full-stack web development. I care deeply about clean architecture, scalable systems, and code built to last.</p>
-      <p>Currently pursuing a <strong>Master's degree in Software Engineering</strong> at Cairo University while actively exploring new opportunities in software engineering and enterprise integration.</p>
+      <p>I'm a <strong>full-stack software engineer</strong> who graduated Excellent with Honor from Cairo University's Computer and AI department — ranking <strong>#7 out of the entire CS cohort</strong> with a 3.85 GPA.</p>
+      <p>My work spans <strong>backend API development</strong> with .NET, <strong>frontend development</strong> with Vue.js, <strong>enterprise integration</strong> using IBM technologies, and production-level architecture patterns including Clean Architecture, CQRS, and real-time systems.</p>
+      <p>Currently pursuing a <strong>Master's degree in Software Engineering</strong> at Cairo University while actively building full-stack projects and exploring new opportunities.</p>
       <div class="about-highlight">
         GPA: 3.85 &nbsp;·&nbsp; Ranked #7 in CS Department &nbsp;·&nbsp; Excellent with Honor<br>
         MSc. Software Engineering — in progress (Sept 2025)
@@ -277,11 +277,28 @@
         </div>
       </div>
       <div class="skills-category">
-        <div class="skills-cat-label">Frameworks</div>
+        <div class="skills-cat-label">Frameworks & Libraries</div>
         <div class="skills-tags">
           <span class="tag">ASP.NET Core</span><span class="tag">.NET MVC</span>
-          <span class="tag">Node.js</span><span class="tag">Vue.js</span>
-          <span class="tag">Django</span><span class="tag">Spring Boot</span>
+          <span class="tag">Vue.js 3</span><span class="tag">Node.js</span>
+          <span class="tag">Django</span><span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <div class="skills-cat-label">Architecture & Patterns</div>
+        <div class="skills-tags">
+          <span class="tag">Clean Architecture</span><span class="tag">CQRS</span>
+          <span class="tag">MediatR</span><span class="tag">Repository Pattern</span>
+          <span class="tag">JWT Auth</span><span class="tag">REST APIs</span>
+          <span class="tag">OOP</span><span class="tag">SOA</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <div class="skills-cat-label">Frontend</div>
+        <div class="skills-tags">
+          <span class="tag">Vue 3</span><span class="tag">Pinia</span>
+          <span class="tag">Vue Router</span><span class="tag">Axios</span>
+          <span class="tag">Tailwind CSS</span><span class="tag">Vite</span>
         </div>
       </div>
       <div class="skills-category">
@@ -296,15 +313,8 @@
         <div class="skills-cat-label">Databases & Tools</div>
         <div class="skills-tags">
           <span class="tag">MS SQL</span><span class="tag">MongoDB</span>
-          <span class="tag">Entity Framework</span><span class="tag">Git</span><span class="tag">HTML/CSS</span>
-        </div>
-      </div>
-      <div class="skills-category">
-        <div class="skills-cat-label">Concepts</div>
-        <div class="skills-tags">
-          <span class="tag">Clean Architecture</span><span class="tag">CQRS</span>
-          <span class="tag">REST APIs</span><span class="tag">OOP</span>
-          <span class="tag">SOA</span><span class="tag">JWT Auth</span><span class="tag">UI/UX</span>
+          <span class="tag">Entity Framework</span><span class="tag">Git</span>
+          <span class="tag">SendGrid</span><span class="tag">Docker</span>
         </div>
       </div>
     </div>
@@ -320,23 +330,64 @@
   </div>
   <div class="projects-grid">
 
+    <!-- TaskFlow Backend -->
     <div class="project-card reveal">
       <div class="project-num">PROJECT — 001</div>
-      <div class="project-status">In Progress</div>
+      <div class="project-status">Live</div>
       <div class="project-name">TaskFlow API</div>
-      <p class="project-desc">A production-ready Task &amp; Project Management REST API built with Clean Architecture. Implements CQRS with MediatR, JWT authentication with BCrypt, role-based authorization, and a robust pagination &amp; filtering system via server-side LINQ.</p>
+      <p class="project-desc">A production-ready Task & Project Management REST API built with Clean Architecture, CQRS, JWT authentication with refresh token rotation, role-based authorization, OTP email verification, and team membership with 3-tier project roles.</p>
+      <ul class="project-bullets">
+        <li>Clean Architecture with 4 layers — Domain, Application, Infrastructure, API</li>
+        <li>CQRS + MediatR with FluentValidation pipeline behaviors</li>
+        <li>JWT access tokens + rotating refresh tokens stored in database</li>
+        <li>OTP email verification on register and forgot password via SendGrid</li>
+        <li>Role-Based Authorization — system-level (Admin/Member) and project-level (Owner/Admin/Member)</li>
+        <li>Task Activity Log tracking every creation, status change, and comment</li>
+        <li>Team membership system with 3-tier project roles and enforced permissions</li>
+        <li>Pagination, filtering, and sorting with server-side IQueryable composition</li>
+        <li>Global exception middleware with consistent ApiResponse envelope pattern</li>
+      </ul>
       <div class="project-stack">
         <span class="tag">C#</span><span class="tag">ASP.NET Core (.NET 8)</span>
         <span class="tag">CQRS / MediatR</span><span class="tag">Entity Framework</span>
         <span class="tag">FluentValidation</span><span class="tag">JWT</span>
+        <span class="tag">SendGrid</span><span class="tag">SQL Server</span>
       </div>
       <div class="project-links">
         <a href="https://github.com/marwasameh2003/TaskFlow" target="_blank" class="project-link">GitHub →</a>
       </div>
     </div>
 
+    <!-- TaskFlow Frontend -->
     <div class="project-card reveal">
       <div class="project-num">PROJECT — 002</div>
+      <div class="project-status">Live</div>
+      <div class="project-name">TaskFlow Frontend</div>
+      <p class="project-desc">A full-featured Vue 3 frontend for the TaskFlow API. Built with Composition API, Pinia state management, Vue Router with navigation guards, and Tailwind CSS. Implements the complete authentication flow including OTP verification and forgot password.</p>
+      <ul class="project-bullets">
+        <li>Vue 3 Composition API with script setup and Pinia stores</li>
+        <li>Axios interceptors for automatic JWT attachment and silent token refresh on 401</li>
+        <li>Route-level and UI-level role-based access control (Admin panel, project roles)</li>
+        <li>OTP verification page, forgot password flow, and refresh token handling</li>
+        <li>Toast notification system with composable pattern shared across all pages</li>
+        <li>Loading skeleton components for dashboard and project detail pages</li>
+        <li>Team members UI with role-based add/remove permissions per project</li>
+        <li>Task activity log timeline and real-time status updates</li>
+      </ul>
+      <div class="project-stack">
+        <span class="tag">Vue 3</span><span class="tag">Pinia</span>
+        <span class="tag">Vue Router</span><span class="tag">Axios</span>
+        <span class="tag">Tailwind CSS</span><span class="tag">Vite</span>
+        <span class="tag">JavaScript</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/marwasameh2003/TaskFlow-Frontend" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <!-- CodeAid -->
+    <div class="project-card reveal">
+      <div class="project-num">PROJECT — 003</div>
       <div class="project-name">CodeAid</div>
       <p class="project-desc">AI-powered VSCode extension (graduation project) leveraging a fine-tuned LLM to detect Java design smell violations — SOLID breaches and coupling issues — with one-click refactoring directly in the editor. Includes a fine-tuned model, VSCode extension, and a Node.js backend service for real-time analysis.</p>
       <div class="project-stack">
@@ -350,8 +401,9 @@
       </div>
     </div>
 
+    <!-- HR Management -->
     <div class="project-card reveal">
-      <div class="project-num">PROJECT — 003</div>
+      <div class="project-num">PROJECT — 004</div>
       <div class="project-name">HR Management Website</div>
       <p class="project-desc">A human resources management website built with Django, covering core HR workflows. Developed as a collaborative project with a focus on clean backend architecture and practical web development with Python.</p>
       <div class="project-stack">
@@ -362,8 +414,9 @@
       </div>
     </div>
 
+    <!-- E-Commerce -->
     <div class="project-card reveal">
-      <div class="project-num">PROJECT — 004</div>
+      <div class="project-num">PROJECT — 005</div>
       <div class="project-name">E-Commerce Platform</div>
       <p class="project-desc">A full-featured e-commerce web application built during the Digital Egypt Pioneers Initiative internship. Covers product listings, cart management, and backend administration using .NET MVC and .NET API.</p>
       <div class="project-stack">
@@ -372,12 +425,6 @@
       <div class="project-links">
         <a href="https://github.com/marwasameh2003/E-Commerce---DEPI" target="_blank" class="project-link">GitHub →</a>
       </div>
-    </div>
-
-    <div class="project-card upcoming reveal">
-      <div class="upcoming-badge">Coming Soon</div>
-      <div class="project-name" style="font-size:1rem;color:var(--muted)">TaskFlow — Frontend</div>
-      <p>The frontend for TaskFlow API is currently in development. Stay tuned.</p>
     </div>
 
   </div>
@@ -471,7 +518,7 @@
       <h2 class="section-title">Get in <em>Touch</em></h2>
     </div>
     <p class="contact-tagline reveal">Open to opportunities.<br>Let's <em>build something great.</em></p>
-    <p class="contact-sub reveal">I'm looking for software engineering roles, backend development positions, and enterprise integration opportunities. Feel free to reach out — I respond promptly.</p>
+    <p class="contact-sub reveal">I'm looking for software engineering roles, full-stack development positions, and enterprise integration opportunities. Feel free to reach out — I respond promptly.</p>
     <div class="contact-grid reveal">
       <a href="https://github.com/marwasameh2003" target="_blank" class="contact-item">
         <div class="contact-icon">
